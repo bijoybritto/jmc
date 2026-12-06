@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073b25"><title>BIJOYBRITTO 2026 | Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#073b25;--e:#0c5838;--gold:#d9b76b;--red:#b51f32;--ink:#15251c;--muted:#69786f;--paper:#f4f7f3;--line:#e1e9e2;--white:#fff;--shadow:0 14px 40px #073b2510}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hind Siliguri',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{height:5px;background:linear-gradient(90deg,var(--g) 0 46%,var(--red) 46%)}header{background:#fff;border-bottom:1px solid var(--line)}.nav,.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px}.brand b{font:800 17px Manrope;color:var(--g);display:block}.brand small{color:var(--muted)}.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700}.primary{background:var(--g);color:white}.light{background:white;color:var(--g);border:1px solid var(--line)}.danger{background:#fff0f1;color:var(--red);border:1px solid #f1cdd1}.hero{padding:30px 0;background:linear-gradient(120deg,#e9f1e9,#f7f7ef)}.hero h1{margin:0;color:var(--g);font:800 clamp(26px,4vw,40px) Manrope}.hero p{margin:7px 0 0;color:var(--muted)}main{padding:24px 0 55px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.login{max-width:460px;margin:28px auto}.login h2,.card h2{margin:0 0 12px;color:var(--g)}label{display:block;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d5e0d7;border-radius:9px;background:#fcfefc;color:var(--ink)}input[type=checkbox]{width:auto}.hidden{display:none!important}.msg{padding:11px 13px;margin:12px 0;border-radius:9px;background:#edf6ef;color:#175b36}.msg.bad{background:#fff0f1;color:#a01d2e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;color:var(--g);padding:9px 14px;border-radius:9px;font-weight:700}.tab.active{background:var(--g);color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{font:800 28px Manrope;color:var(--g);display:block}.stat span{font-size:13px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f0f5f0;color:var(--g)}.muted{color:var(--muted)}.slotgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.slot{border:1px solid var(--line);border-radius:12px;padding:13px}.slot h3{margin:0 0 8px;color:var(--g)}.preview{width:100%;height:130px;object-fit:contain;background:#f3f6f3;border-radius:8px;margin-top:8px}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inline>*{flex:1}.section{margin-bottom:16px}.toast{position:fixed;bottom:18px;right:18px;background:var(--g);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);max-width:min(420px,calc(100% - 36px));z-index:20}.footer{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.slotgrid{grid-template-columns:1fr}.nav{padding:12px 0}.brand b{font-size:14px}.brand small{font-size:11px}}
+</style></head><body><div class="top"></div><header><div class="nav"><div class="brand"><svg class="mark" viewBox="0 0 100 100" aria-label="BIJOYBRITTO logo"><rect x="3" y="3" width="94" height="94" rx="25" fill="#073b25"/><path d="M18 51c13-24 27-24 40 0s27 24 40 0" fill="none" stroke="#d9b76b" stroke-width="6" stroke-linecap="round"/><path d="M18 51c13 24 27 24 40 0s27-24 40 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#d9b76b"/></svg><div><b>BIJOYBRITTO 2026</b><small>Josephite Math Club · Exam Administration</small></div></div><div class="inline" style="flex:0"><a class="btn light" href="./indexq.html">Candidate page ↗</a><button id="logout" class="btn danger hidden">লগআউট</button></div></div></header>
+<section class="hero"><div class="wrap"><h1>পরীক্ষা ব্যবস্থাপনা</h1><p>পরীক্ষার্থী, প্রশ্নপত্র, সময়সূচি এবং লাইভ পরীক্ষার কার্যক্রম পরিচালনা করুন।</p></div></section>
+<main class="wrap"><section id="loginCard" class="card login"><h2>Admin Login</h2><form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button class="btn primary" id="loginBtn" style="width:100%;margin-top:15px">লগইন</button></form><div id="loginMsg"></div></section>
+<section id="app" class="hidden"><nav class="tabs" id="tabs"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="questions">Question papers</button><button class="tab" data-tab="settings">Exam settings</button><button class="tab" data-tab="monitor">Live monitoring</button></nav>
+<section class="page" id="overview"><div class="stats" id="stats"></div><div class="card"><h2>সাম্প্রতিক কার্যক্রম</h2><div id="recent" class="muted">লোড হচ্ছে…</div></div></section>
+<section class="page hidden" id="candidates"><div class="card section"><h2>পরীক্ষার্থী যোগ / CSV Import</h2><p class="muted">CSV header অবশ্যই: <code>full_name,mobile,class_level</code>। Class হবে 3–12। একই mobile থাকলে পুরোনো candidate update হবে।</p><textarea id="csv" rows="5" placeholder="full_name,mobile,class_level&#10;Demo Student,01700000000,9"></textarea><div class="inline" style="margin-top:10px"><button id="importCsv" class="btn primary">CSV Import</button><button id="exportCsv" class="btn light">Export CSV</button><button id="downloadTemplate" class="btn light">CSV Template</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>একজন পরীক্ষার্থী যোগ করুন</h3><form id="candidateForm" class="grid2"><div><label>পূর্ণ নাম</label><input id="cName" required maxlength="100"></div><div><label>মোবাইল নম্বর</label><input id="cMobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></div><div><label>শ্রেণি</label><select id="cClass" required><option value="">নির্বাচন করুন</option><option value="3">৩য়</option><option value="4">৪র্থ</option><option value="5">৫ম</option><option value="6">৬ষ্ঠ</option><option value="7">৭ম</option><option value="8">৮ম</option><option value="9">৯ম</option><option value="10">১০ম</option><option value="11">১১শ</option><option value="12">১২শ</option></select></div><div style="align-self:end"><button class="btn primary" style="width:100%">পরীক্ষার্থী সংরক্ষণ</button></div></form><div id="candidateMsg"></div></div><div class="card"><h2>Candidate List</h2><div id="candidateTable" class="tablewrap"></div></div></section>
+<section class="page hidden" id="questions"><div class="card"><h2>গ্রুপভিত্তিক প্রশ্নপত্র</h2><div class="tabs" id="groupTabs"><button class="tab active" data-group="A">Group A · Class 3–5</button><button class="tab" data-group="B">Group B · Class 6–8</button><button class="tab" data-group="C">Group C · Class 9–10</button><button class="tab" data-group="D">Group D · Class 11–12</button></div><p class="muted">সর্বোচ্চ ১০টি প্রশ্ন যোগ করা যাবে। সবগুলো পূরণ করা বাধ্যতামূলক নয়। প্রতিটি প্রশ্নে লেখা অথবা ছবি—যেকোনো একটি থাকলেই হবে। Publish করলে শুধু পূরণ করা প্রশ্নগুলোই পরীক্ষায় যাবে।</p><div id="questionCount" class="msg" aria-live="polite">০/১০টি প্রশ্ন প্রস্তুত</div><div id="slots" class="slotgrid"></div><div class="inline" style="margin-top:16px"><button id="saveDraft" class="btn light">Draft সংরক্ষণ</button><button id="publish" class="btn primary">এই গ্রুপ Publish</button></div><div id="questionMsg"></div></div></section>
+<section class="page hidden" id="settings"><div class="card"><h2>Exam settings</h2><form id="settingsForm"><label>পরীক্ষার শিরোনাম</label><input id="title" required><div class="grid2"><div><label>সময় (মিনিট)</label><input id="duration" type="number" min="1" max="240" required></div><div><label>Tab switch threshold</label><input id="threshold" type="number" min="1" max="20" required></div><div><label>শুরুর সময় (বাংলাদেশ সময়)</label><input id="starts" type="datetime-local"></div><div><label>শেষ সময় (বাংলাদেশ সময়)</label><input id="ends" type="datetime-local"></div></div><label class="inline" style="justify-content:flex-start"><input id="enabled" type="checkbox"> পরীক্ষা চালু করুন</label><h3>Rough-work / Google Form URLs (optional)</h3><div class="grid2"><div><label>Group A</label><input id="formA" type="url"></div><div><label>Group B</label><input id="formB" type="url"></div><div><label>Group C</label><input id="formC" type="url"></div><div><label>Group D</label><input id="formD" type="url"></div></div><label>পরীক্ষার নির্দেশনা</label><textarea id="instructions" rows="4"></textarea><button class="btn primary" style="margin-top:14px">সেটিংস সংরক্ষণ</button></form><div id="settingsMsg"></div></div></section>
+<section class="page hidden" id="monitor"><div class="card"><div class="inline"><h2 style="flex:1">Live monitoring</h2><button id="refresh" class="btn light">Refresh</button></div><p class="muted">লাইভ session, submitted answer count, tab visibility events এবং flag status। Tab switch একা অসদুপায়ের চূড়ান্ত প্রমাণ নয়।</p><div id="monitorTable" class="tablewrap"></div><div id="detail" class="card hidden" style="margin-top:14px"></div></div></section></section></main><footer class="footer">© 2026 BIJOYBRITTO · Josephite Math Club</footer><div id="toast" class="toast hidden"></div>
+<script>
+'use strict';
+const SUPABASE_URL='https://tklkipaztgkodmlpqqbr.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_2V_Ft4CHB7nOo7hBEne_fg_J3M-JVX8';
+const QUESTION_BUCKET='exam-question-images';
+const $=id=>document.getElementById(id);let db=null,data=null,group='A',channel=null,refreshTimer=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function client(){if(db)return db;if(!window.supabase?.createClient)throw Error('Supabase SDK লোড হয়নি। ইন্টারনেট সংযোগ যাচাই করুন।');db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return db}
+function message(id,text,bad=false){$(id).innerHTML=`<div class="msg ${bad?'bad':''}">${esc(text)}</div>`}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+async function rpc(name,args={}){const {data,error}=await client().rpc(name,args);if(error)throw error;return data}
+function showApp(on){$('loginCard').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on);$('logout').classList.toggle('hidden',!on)}
+async function verifyAdmin(){const {data:{user},error}=await client().auth.getUser();if(error)throw error;if(!user){showApp(false);return false}const ok=await rpc('jmc_is_exam_admin');if(ok!==true)throw Error('এই Auth account admin_users তালিকায় নেই। আপনার Admin UUID যোগ করা আছে কি না যাচাই করুন।');showApp(true);await refreshAll({hydrateEditors:true});subscribe();return true}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;b.textContent='যাচাই হচ্ছে…';try{const {data,error}=await client().auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!data.session)throw Error('Login session তৈরি হয়নি।');await verifyAdmin()}catch(err){message('loginMsg',err.message||'Login failed',true)}finally{b.disabled=false;b.textContent='লগইন'}});
+$('logout').onclick=async()=>{await client().auth.signOut();if(channel)client().removeChannel(channel);if(refreshTimer)clearInterval(refreshTimer);showApp(false)};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='monitor')loadMonitor()});
+async function refreshAll({hydrateEditors=false}={}){data=await rpc('admin_get_exam_data');renderOverview();renderCandidates();if(hydrateEditors){loadSettings();renderSlots()}if(!$('monitor').classList.contains('hidden'))loadMonitor()}
+function renderOverview(){const s=data?.stats||{},items=[['Active candidates',s.candidates],['Started sessions',s.started],['Submitted',s.submitted],['Flagged',s.flagged]];$('stats').innerHTML=items.map(([k,v])=>`<div class="stat"><b>${Number(v||0).toLocaleString('en-US')}</b><span>${k}</span></div>`).join('');$('recent').innerHTML=(data?.recent_activity||[]).slice(0,15).map(x=>`<div class="msg"><b>${esc(x.candidate_id||'Candidate')}</b> · ${esc(x.event_type)} · ${esc(x.created_at)}</div>`).join('')||'এখনো কোনো activity নেই।'}
+function renderCandidates(){const rows=data?.candidates||[];$('candidateTable').innerHTML=`<table><thead><tr><th>Candidate ID</th><th>Name</th><th>Mobile</th><th>Class</th><th>Group</th><th>Exam status</th><th>Active</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.candidate_id)}</td><td>${esc(c.full_name)}</td><td>${esc(c.mobile)}</td><td>${c.class_level}</td><td>${c.group_code}</td><td>${esc(c.exam_status)}</td><td>${c.is_active?'Yes':'No'}</td></tr>`).join('')}</tbody></table>`}
+async function saveCandidates(rows){if(!rows.length)throw Error('CSV-তে কোনো data row নেই।');const result=await rpc('admin_replace_verified_candidates',{p_candidates:rows});await refreshAll();return result}
+$('candidateForm').onsubmit=async e=>{e.preventDefault();try{await saveCandidates([{full_name:$('cName').value.trim(),mobile:$('cMobile').value,class_level:Number($('cClass').value),is_active:true}]);message('candidateMsg','পরীক্ষার্থী সফলভাবে সংরক্ষণ হয়েছে।');e.target.reset()}catch(err){message('candidateMsg',err.message,true)}};
+function parseCSV(text){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=''}else field+=c}row.push(field);if(row.some(v=>v.trim()))rows.push(row);if(!rows.length)throw Error('CSV ফাঁকা।');const headers=rows.shift().map(x=>x.trim().toLowerCase().replace(/^\ufeff/,''));for(const h of ['full_name','mobile','class_level'])if(!headers.includes(h))throw Error('CSV header হতে হবে: full_name,mobile,class_level');return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||'').trim()]))).filter(r=>r.full_name||r.mobile||r.class_level).map(r=>({full_name:r.full_name,mobile:r.mobile,class_level:Number(r.class_level),is_active:true}))}
+$('importCsv').onclick=async()=>{try{const rows=parseCSV($('csv').value);await saveCandidates(rows);message('candidateMsg',`${rows.length} জন পরীক্ষার্থী import হয়েছে।`);toast('CSV Import সফল')}catch(err){message('candidateMsg',err.message,true)}};
+$('downloadTemplate').onclick=()=>download('bijoybritto-candidates-template.csv','full_name,mobile,class_level\nDemo Candidate,01700000000,9');
+$('exportCsv').onclick=()=>{const rows=data?.candidates||[];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';download('bijoybritto-candidates.csv',['candidate_id,full_name,mobile,class_level,group_code,exam_status,is_active',...rows.map(c=>[c.candidate_id,c.full_name,c.mobile,c.class_level,c.group_code,c.exam_status,c.is_active].map(q).join(','))].join('\n'))};
+function download(name,txt){const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+// Questions editor. Keep unsaved edits in memory while switching groups.
+const questionDrafts={};
+function captureQuestionDraft(g=group){const rows=[];for(let i=0;i<10;i++){const t=document.querySelector(`[data-text="${i}"]`),u=document.querySelector(`[data-url="${i}"]`),m=document.querySelector(`[data-marks="${i}"]`);if(t&&u&&m)rows.push({question_no:i+1,question_text:t.value,image_url:u.value,marks:m.value})}if(rows.length)questionDrafts[g]=rows;updateQuestionCount()}
+function updateQuestionCount(){const rows=questionDrafts[group]||data?.questions?.[group]||[];let count=0;if($('slots')?.querySelector('[data-text]')){for(let i=0;i<10;i++){const t=document.querySelector(`[data-text="${i}"]`)?.value?.trim(),u=document.querySelector(`[data-url="${i}"]`)?.value?.trim();if(t||u)count++}}else count=rows.filter(q=>(q.question_text||'').trim()||(q.image_url||'').trim()).length;$('questionCount').textContent=`${count}/১০টি প্রশ্ন প্রস্তুত · ${count?`${count}টি প্রশ্নই পরীক্ষায় ব্যবহার হবে`:'প্রকাশের জন্য অন্তত ১টি প্রশ্ন যোগ করুন'}`}
+$('groupTabs').querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{captureQuestionDraft(group);group=b.dataset.group;$('groupTabs').querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));renderSlots()});
+function renderSlots(){
+ const qs=questionDrafts[group]||data?.questions?.[group]||[];
+ $('slots').innerHTML=Array.from({length:10},(_,i)=>{
+  const q=qs.find(x=>Number(x.question_no)===i+1)||{};
+  return `<article class="slot">
+   <h3>Question ${i+1}</h3>
+   <label>Question text</label><textarea rows="3" data-text="${i}">${esc(q.question_text||'')}</textarea>
+   <label>Image URL (optional)</label><input type="url" data-url="${i}" value="${esc(q.image_url||'')}" placeholder="https://...">
+   <label>অথবা ছবি Upload (JPG/PNG/WebP, সর্বোচ্চ 5 MB)</label>
+   <input type="file" accept="image/jpeg,image/png,image/webp" data-file="${i}">
+   <div class="muted" id="uploadState${i}" aria-live="polite"></div>
+   <img class="preview ${q.image_url?'':'hidden'}" id="preview${i}" src="${esc(q.image_url||'')}" alt="Question preview">
+   <label>Marks</label><input type="number" min="0" step="0.5" data-marks="${i}" value="${q.marks??1}">
+  </article>`;
+ }).join('');
+
+ $('slots').querySelectorAll('[data-file]').forEach(inp=>inp.onchange=async()=>{
+  const f=inp.files?.[0]; if(!f)return;
+  const i=inp.dataset.file, state=$('uploadState'+i);
+  try{
+   if(!['image/jpeg','image/png','image/webp'].includes(f.type)) throw Error('শুধু JPG, PNG অথবা WebP ছবি দিন।');
+   if(f.size>5*1024*1024) throw Error('ছবির সাইজ ৫ MB-এর বেশি।');
+   inp.disabled=true; state.textContent='ছবি আপলোড হচ্ছে…';
+   const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp' })[f.type];
+   const path=`${group}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+   const {data:uploaded,error}=await client().storage.from(QUESTION_BUCKET).upload(path,f,{cacheControl:'3600',upsert:false,contentType:f.type});
+   if(error) throw error;
+   const {data:publicData}=client().storage.from(QUESTION_BUCKET).getPublicUrl(uploaded.path);
+   if(!publicData?.publicUrl) throw Error('ছবির public URL পাওয়া যায়নি।');
+   $(`[data-url="${i}"]`).value=publicData.publicUrl;
+   $('preview'+i).src=publicData.publicUrl;
+   $('preview'+i).classList.remove('hidden');
+   state.textContent='ছবি সফলভাবে আপলোড হয়েছে ✓';captureQuestionDraft();
+  }catch(err){
+   state.textContent='Upload হয়নি: '+(err.message||'অজানা সমস্যা');
+   message('questionMsg',state.textContent,true);
+  }finally{inp.disabled=false;}
+ });
+ $('slots').querySelectorAll('[data-text],[data-marks]').forEach(inp=>inp.addEventListener('input',()=>captureQuestionDraft()));
+ $('slots').querySelectorAll('[data-url]').forEach(inp=>inp.oninput=()=>{
+  const i=inp.dataset.url,im=$('preview'+i);
+  if(inp.value){im.src=inp.value;im.classList.remove('hidden')}else im.classList.add('hidden');
+  captureQuestionDraft();
+ });
+ updateQuestionCount();
+}
+function requiredSlotField(kind,index){const el=document.querySelector(`[data-${kind}="${index}"]`);if(!el)throw Error(`প্রশ্ন ${index+1}-এর ${kind==='text'?'লেখা':kind==='url'?'ছবির URL':'Marks'} ইনপুট পাওয়া যায়নি। Question papers ট্যাবটি আবার খুলে চেষ্টা করুন।`);return el}
+async function saveQuestions(publish){
+ const draftBtn=$('saveDraft'), publishBtn=$('publish');
+ draftBtn.disabled=true; publishBtn.disabled=true;
+ try{
+  const questions=Array.from({length:10},(_,i)=>({
+   question_no:i+1,
+   question_text:requiredSlotField('text',i).value.trim(),
+   image_url:requiredSlotField('url',i).value.trim()||null,
+   marks:Number(requiredSlotField('marks',i).value||0),
+   is_published:!!publish
+  }));
+  if(questions.some(q=>!Number.isFinite(q.marks)||q.marks<0)) throw Error('প্রতিটি পূরণ করা প্রশ্নের নম্বর ০ বা তার বেশি হতে হবে।');
+  const filled=questions.filter(q=>q.question_text||q.image_url);
+  if(publish&&!filled.length) throw Error('Publish করার আগে অন্তত ১টি প্রশ্নে লেখা অথবা ছবি যোগ করুন।');
+  // Empty slots are deliberately kept unpublished; only completed slots appear in the exam.
+  questions.forEach(q=>q.is_published=!!publish&&!!(q.question_text||q.image_url));
+  const result=await rpc('admin_save_group_questions',{p_group:group,p_questions:questions});
+  if(result?.ok===false) throw Error(result.message||'প্রশ্ন সংরক্ষণ হয়নি।');
+  message('questionMsg',`Group ${group}: ${filled.length}টি প্রশ্ন ${publish?'Publish':'Draft'} হিসেবে সংরক্ষিত হয়েছে।`);
+  delete questionDrafts[group];
+  await refreshAll({hydrateEditors:true});
+ }catch(err){
+  const detail=[err.message,err.details,err.hint,err.code].filter(Boolean).join(' · ');
+  message('questionMsg',detail||'প্রশ্ন সংরক্ষণে সমস্যা হয়েছে।',true);
+ }finally{draftBtn.disabled=false;publishBtn.disabled=false;}
+}
+$('saveDraft').onclick=()=>saveQuestions(false);
+$('publish').onclick=()=>{if(confirm(`Group ${group}-এর পূরণ করা প্রশ্নগুলো Publish করবেন?`))saveQuestions(true)};
+
+function toLocal(v){if(!v)return '';const d=new Date(v);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+function loadSettings(){const s=data?.settings||{};$('title').value=s.title||'BIJOYBRITTO 2026 — Mathematics Olympiad';$('duration').value=s.duration_minutes||60;$('threshold').value=s.tab_switch_threshold||4;$('starts').value=toLocal(s.starts_at);$('ends').value=toLocal(s.ends_at);$('enabled').checked=!!s.enabled;$('instructions').value=s.instructions||'';for(const g of 'ABCD')$('form'+g).value=s.rough_work_urls?.[g]||''}
+$('settingsForm').onsubmit=async e=>{e.preventDefault();try{const urls={};for(const g of 'ABCD')urls[g]=$('form'+g).value.trim();const patch={title:$('title').value.trim(),duration_minutes:Number($('duration').value),tab_switch_threshold:Number($('threshold').value),starts_at:$('starts').value?new Date($('starts').value).toISOString():null,ends_at:$('ends').value?new Date($('ends').value).toISOString():null,enabled:$('enabled').checked,rough_work_urls:urls,instructions:$('instructions').value};await rpc('admin_update_exam_config',{p_patch:patch});message('settingsMsg','পরীক্ষার সেটিংস সংরক্ষণ হয়েছে।');await refreshAll({hydrateEditors:true})}catch(err){message('settingsMsg',err.message,true)}};
+async function loadMonitor(){try{data=await rpc('admin_get_exam_data');const rows=data.sessions||[];$('monitorTable').innerHTML=`<table><thead><tr><th>Candidate</th><th>Group</th><th>Status</th><th>Started</th><th>Answered</th><th>Tab switches</th><th>Flag</th><th>Details</th></tr></thead><tbody>${rows.map((s,i)=>`<tr><td>${esc(s.candidate_id)}<br>${esc(s.full_name)}<br>${esc(s.mobile)}</td><td>${s.group_code}</td><td>${esc(s.status)}</td><td>${esc(s.started_at||'—')}</td><td>${s.answered_count}/10</td><td>${s.tab_switches}</td><td>${s.is_flagged?'FLAGGED':'—'}</td><td><button class="btn light" data-detail="${i}">দেখুন</button></td></tr>`).join('')}</tbody></table>`||'<p>এখনো কোনো session নেই।</p>';if(!rows.length)$('monitorTable').innerHTML='<p class="muted">এখনো কোনো session নেই।</p>';$('monitorTable').querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{const s=rows[Number(b.dataset.detail)];$('detail').classList.remove('hidden');$('detail').innerHTML=`<h3>${esc(s.full_name)} · ${esc(s.candidate_id)}</h3><p>Mobile: ${esc(s.mobile)} · Group ${s.group_code} · Status: ${esc(s.status)}</p><p>Flag: ${s.is_flagged?esc(s.flag_reason):'No'}</p><h4>Answers</h4><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(s.answers||{},null,2))}</pre>`})}catch(err){$('monitorTable').textContent='ডেটা লোড হয়নি: '+err.message}}
+$('refresh').onclick=loadMonitor;
+function subscribe(){if(channel)client().removeChannel(channel);channel=client().channel('jmc-exam-admin-live').on('postgres_changes',{event:'*',schema:'public',table:'exam_sessions'},()=>refreshAll().catch(e=>console.warn(e))).on('postgres_changes',{event:'*',schema:'public',table:'exam_activity_logs'},()=>refreshAll().catch(e=>console.warn(e))).subscribe();if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(!$('app').classList.contains('hidden'))refreshAll().catch(e=>console.warn(e))},20000)}
+(async()=>{try{await verifyAdmin()}catch(err){showApp(false);message('loginMsg',err.message||'Admin verification failed',true)}})();
+</script></body></html>
