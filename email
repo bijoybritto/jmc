@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIJOYBRITTO | Date-wise Email Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#071b3a;--blue:#1458c8;--ink:#14233b;--muted:#68778d;--line:#dce5f0;--bg:#f3f6fc;--green:#087b50;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#061b3b,#1458c8);color:#fff;padding:25px max(18px,calc((100% - 1080px)/2))}
+.brand{font-size:12px;letter-spacing:2px;font-weight:800;color:#c7dcff}.hero{display:flex;align-items:center;gap:14px;margin-top:8px}.hero img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:13px;padding:4px}.hero h1{font-size:24px;line-height:1.2;margin:0}.hero p{margin:5px 0 0;color:#d8e7ff}
+main{max-width:1080px;margin:24px auto;padding:0 16px 45px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:17px;box-shadow:0 8px 24px #0b2b550b}
+h2{margin:0 0 5px;color:var(--navy);font-size:18px}.sub{margin:0 0 15px;color:var(--muted);font-size:13px}
+input,select{border:1px solid #cbd6e5;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink);width:100%}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.field{min-width:160px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}.btn.alt{background:#eaf1fc;color:#16458f}.btn.dark{background:var(--navy)}.btn.red{background:#fff0ef;color:var(--red);border:1px solid #ffd4d0}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{background:#eff6ff;border-left:4px solid var(--blue);border-radius:8px;padding:11px 13px;color:#28466f;font-size:13px;margin:12px 0}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.stat{background:#f1f5fb;border-radius:9px;padding:8px 12px;font-size:13px}.stat b{color:var(--blue)}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:13px 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;min-width:800px}th,td{padding:10px;border-bottom:1px solid #edf1f6;text-align:left;font-size:13px}th{background:#f2f6fc;color:#43536b;position:sticky;top:0}td input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
+.output{width:100%;min-height:100px;background:#071b30;color:#d7f0ff;border:0;border-radius:10px;padding:13px;font:13px/1.5 ui-monospace,Consolas,monospace}
+.status{font-size:13px;font-weight:700;margin-top:9px;color:var(--green)}.error{color:var(--red)}.hidden{display:none!important}
+#loginCard{max-width:460px;margin:35px auto}#loginCard input{margin-bottom:12px}
+footer{text-align:center;color:#8390a2;font-size:12px;padding:8px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero h1{font-size:20px}.card{padding:15px}.row .btn{flex:1}}
+</style></head>
+<body>
+<header><div class="brand">JOSEPHITE MATH CLUB · BIJOYBRITTO 2026</div><div class="hero">
+<img src="https://res.cloudinary.com/h4gwzyzo/image/upload/v1796487183/bijoybritto/branding/a2qegjibalhrwkcavf3w.png" alt="BIJOYBRITTO" onerror="this.style.display='none'">
+<div><h1>Date-wise Email Admin Panel</h1><p>Live Supabase registration list · Select recipients · Copy email addresses</p></div></div></header>
+<main>
+<section class="card" id="loginCard">
+<h2>Admin Login</h2><p class="sub">তোমার Supabase Admin account দিয়ে Login করো।</p>
+<form id="loginForm"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" required><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn" id="loginBtn" style="width:100%">Login</button></form>
+<div id="loginStatus" class="status" aria-live="polite"></div>
+</section>
+<div id="app" class="hidden">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:center"><div><h2>Registration Filter</h2><p class="sub">Supabase থেকে সরাসরি নিবন্ধনের তথ্য আসবে।</p></div><button class="btn red" id="logout">Logout</button></div>
+<div class="grid">
+<div class="field"><label>From Date (Bangladesh)</label><input type="date" id="fromDate"></div>
+<div class="field"><label>To Date (Bangladesh)</label><input type="date" id="toDate"></div>
+<div class="field"><label>Registration Status</label><select id="status"><option value="">All statuses</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></div>
+</div>
+<div class="row" style="margin-top:13px"><button class="btn" id="load">Load Registrations</button><button class="btn alt" id="today">Today</button><button class="btn alt" id="allDates">All Dates</button></div>
+<div id="loadStatus" class="status" aria-live="polite"></div>
+<div class="notice">এই প্যানেল তোমার নির্দিষ্ট Supabase project-এ connect করে। Admin login এবং database-এর admin permission ছাড়া Email list দেখা যাবে না।</div>
+</section>
+<section class="card">
+<h2>Participants</h2>
+<div class="stats"><div class="stat">Loaded: <b id="total">0</b></div><div class="stat">Emails available: <b id="available">0</b></div><div class="stat">Selected: <b id="selected">0</b></div></div>
+<div class="toolbar"><div class="row"><button class="btn alt" id="selectVisible" disabled>Select All</button><button class="btn alt" id="clearSelection" disabled>Clear Selection</button></div><div class="field"><input type="search" id="search" placeholder="Search name, email, phone, institution..." disabled></div></div>
+<div class="tablewrap"><table><thead><tr><th>Select</th><th>Name</th><th>Email</th><th>Mobile</th><th>Class / Group</th><th>Institution</th><th>Registered at</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="8">প্রথমে Admin Login করো।</td></tr></tbody></table></div>
+</section>
+<section class="card">
+<h2>Selected Email Addresses</h2><p class="sub">সবাইকে একই Email পাঠাতে এই তালিকাটি তোমার Gmail-এর To বা BCC field-এ ব্যবহার করতে পারো।</p>
+<textarea id="emailOutput" class="output" readonly placeholder="name@example.com,another@example.com"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="copy" disabled>Copy Emails (comma separated)</button><button class="btn alt" id="copyBcc" disabled>Copy BCC List</button><button class="btn alt" id="download" disabled>Download TXT</button></div>
+<div id="copyStatus" class="status" aria-live="polite"></div>
+</section></div>
+<footer>BIJOYBRITTO 2026 · Josephite Math Club</footer>
+</main>
+<script>
+const SUPABASE_URL="https://wqluidsqtijtpolvqldg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Y5xq4bgHKZi8RFtw4WgWew_iQqLjfV_";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+let records=[],selected=new Set();
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function msg(id,text,bad=false){$(id).textContent=text;$(id).className='status'+(bad?' error':'')}
+function bdDate(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?'—':d.toLocaleString('en-GB',{timeZone:'Asia/Dhaka',dateStyle:'medium',timeStyle:'short'})}
+function todayBD(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+async function verifyAdmin(){
+ const {data:{session},error:sErr}=await db.auth.getSession();if(sErr)throw sErr;
+ if(!session){$('loginCard').classList.remove('hidden');$('app').classList.add('hidden');return false}
+ const {data,error}=await db.rpc('is_current_user_admin');
+ if(error)throw new Error('Admin permission যাচাই হয়নি: '+error.message);
+ if(data!==true){await db.auth.signOut();throw new Error('এই account Supabase Admin হিসেবে অনুমোদিত নয়।')}
+ $('loginCard').classList.add('hidden');$('app').classList.remove('hidden');return true;
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('loginBtn');b.disabled=true;b.textContent='Logging in…';msg('loginStatus','');
+ try{const {error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;await verifyAdmin();msg('loadStatus','Admin login সফল। Date নির্বাচন করে Load Registrations চাপো।');}
+ catch(err){msg('loginStatus',err.message||String(err),true)}
+ finally{b.disabled=false;b.textContent='Login'}
+});
+$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+async function loadRows(){
+ const from=$('fromDate').value||null,to=$('toDate').value||null,status=$('status').value||null;
+ if(from&&to&&from>to){msg('loadStatus','From Date, To Date-এর পরে হতে পারবে না।',true);return}
+ const b=$('load');b.disabled=true;b.textContent='Loading…';$('rows').innerHTML='<tr><td colspan="8">Supabase থেকে তথ্য আনা হচ্ছে…</td></tr>';msg('loadStatus','');
+ try{
+  await verifyAdmin();
+  const {data,error}=await db.rpc('admin_list_registration_emails',{p_from:from,p_to:to,p_status:status});
+  if(error)throw error;
+  records=(data||[]).filter(r=>r.email&&String(r.email).trim());
+  const valid=new Set(records.map(r=>r.user_id));selected=new Set([...selected].filter(id=>valid.has(id)));
+  $('total').textContent=(data||[]).length;$('available').textContent=records.length;
+  $('search').disabled=false;$('selectVisible').disabled=false;$('clearSelection').disabled=false;
+  msg('loadStatus',`${(data||[]).length}টি registration পাওয়া গেছে; ${records.length}টিতে email আছে।`);
+  render();
+ }catch(err){records=[];selected.clear();$('total').textContent='0';$('available').textContent='0';render();msg('loadStatus','লোড হয়নি: '+(err.message||String(err))+' — SQL RPC ও admin permission যাচাই করো।',true)}
+ finally{b.disabled=false;b.textContent='Load Registrations'}
+}
+function filtered(){const q=$('search').value.trim().toLowerCase();return records.filter(r=>!q||[r.full_name,r.email,r.phone,r.institution,r.class_level,r.group_code,r.status].some(v=>String(v??'').toLowerCase().includes(q)))}
+function render(){
+ const list=filtered();
+ $('rows').innerHTML=list.map(r=>`<tr><td><input type="checkbox" data-id="${esc(r.user_id)}" ${selected.has(r.user_id)?'checked':''}></td><td><b>${esc(r.full_name||'—')}</b></td><td>${esc(r.email)}</td><td>${esc(r.phone||'—')}</td><td>${esc(r.class_level||'—')} / ${esc(r.group_code||'—')}</td><td>${esc(r.institution||'—')}</td><td>${esc(bdDate(r.created_at))}</td><td>${esc(r.status||'—')}</td></tr>`).join('')||'<tr><td colspan="8">কোনো registration পাওয়া যায়নি।</td></tr>';
+ $('rows').querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{const id=cb.dataset.id;if(cb.checked)selected.add(id);else selected.delete(id);updateOutput()}));
+ updateOutput();
+}
+function updateOutput(){
+ const emails=[...new Set(records.filter(r=>selected.has(r.user_id)).map(r=>String(r.email||'').trim().toLowerCase()).filter(Boolean))];
+ $('selected').textContent=selected.size;$('emailOutput').value=emails.join(',');
+ $('copy').disabled=!emails.length;$('copyBcc').disabled=!emails.length;$('download').disabled=!emails.length;
+}
+async function copyText(value){try{await navigator.clipboard.writeText(value);msg('copyStatus','Email list Copy হয়েছে।')}catch(e){$('emailOutput').focus();$('emailOutput').select();msg('copyStatus','Clipboard access হয়নি—Ctrl+C চাপো।',true)}}
+$('load').onclick=loadRows;$('search').oninput=render;
+$('selectVisible').onclick=()=>{filtered().forEach(r=>selected.add(r.user_id));render()};
+$('clearSelection').onclick=()=>{selected.clear();render()};
+$('copy').onclick=()=>copyText([...new Set(records.filter(r=>selected.has(r.user_id)).map(r=>r.email.trim().toLowerCase()).filter(Boolean))].join(','));
+$('copyBcc').onclick=()=>copyText([...new Set(records.filter(r=>selected.has(r.user_id)).map(r=>r.email.trim().toLowerCase()).filter(Boolean))].join(';'));
+$('download').onclick=()=>{const blob=new Blob([$('emailOutput').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bijoybritto-selected-emails.txt';a.click();URL.revokeObjectURL(a.href)};
+$('today').onclick=()=>{$('fromDate').value=todayBD();$('toDate').value=todayBD();loadRows()};
+$('allDates').onclick=()=>{$('fromDate').value='';$('toDate').value='';loadRows()};
+(async()=>{try{const ok=await verifyAdmin();if(ok){$('fromDate').value=todayBD();$('toDate').value=todayBD();msg('loadStatus','Saved Admin session পাওয়া গেছে। Load Registrations চাপো।')}}catch(e){msg('loginStatus',e.message||String(e),true)}})();
+</script></body></html>
