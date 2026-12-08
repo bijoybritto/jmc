@@ -153,9 +153,9 @@ MIT License, Copyright (c) Subaashbala (Subaash) */
   <button type="button" id="registrationSuccessClose" class="registration-success-close" aria-label="বন্ধ">×</button>
   <div class="success-check">✓</div><h2 id="registrationSuccessTitle">নিবন্ধন সফল হয়েছে!</h2>
   <p id="registrationSuccessMessage">তোমার তথ্য সফলভাবে জমা হয়েছে।</p>
-  <div class="registration-card-preview"><canvas id="registrationCardCanvas" width="1000" height="1400" aria-label="BIJOYBRITTO registration card"></canvas></div>
+  <div class="registration-card-preview"><canvas id="registrationCardCanvas" width="1200" height="1700" aria-label="BIJOYBRITTO registration card"></canvas></div>
   <button type="button" id="downloadRegistrationCard" class="btn primary" style="width:100%;margin-top:14px">⬇ Registration Card ডাউনলোড</button>
-  <a id="registrationWhatsappLink" class="registration-whatsapp" target="_blank" rel="noopener">WhatsApp-এ Kazim Nahian-কে মেসেজ দিন ↗</a>
+  <a id="registrationWhatsappLink" class="registration-whatsapp" target="_blank" rel="noopener">WhatsApp-এ মেসেজ দিন ↗</a>
   <button type="button" id="registrationGoDashboard" class="btn outline" style="width:100%;margin-top:10px">ড্যাশবোর্ডে যান</button>
  </div>
 </div>
@@ -317,23 +317,51 @@ document.querySelectorAll('input[name="districtChoice"]').forEach(c=>c.addEventL
 $('participantPhoto').addEventListener('change',()=>{const f=$('participantPhoto').files[0];if(!f){$('photoPreview').classList.add('hidden');return}if(f.size>3*1024*1024){$('participantPhoto').value='';$('photoPreview').classList.add('hidden');msg('ছবির সাইজ ৩ MB-এর বেশি। ছোট ছবি নির্বাচন করো।');return}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){ $('participantPhoto').value='';msg('শুধু JPG, PNG অথবা WebP ছবি গ্রহণযোগ্য।');return} $('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden')});
 async function drawRegistrationCard(data){
  const canvas=$('registrationCardCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
- const w=canvas.width,h=canvas.height;
- const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#f8fcf8');bg.addColorStop(1,'#e7f1e9');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- ctx.fillStyle='#0b4a32';ctx.fillRect(0,0,w,300);ctx.fillStyle='#d9c58e';ctx.fillRect(0,292,w,8);
- ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 48px Arial';ctx.fillText('BIJOYBRITTO 2026',w/2,210);
- ctx.font='28px Arial';ctx.fillStyle='#d9e9dd';ctx.fillText('JOSEPHITE MATH CLUB',w/2,258);
- const logo=new Image();logo.src='assets/bijoybritto-logo.jpeg';try{await logo.decode();ctx.save();ctx.beginPath();ctx.arc(w/2,135,78,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.clip();ctx.drawImage(logo,w/2-70,65,140,140);ctx.restore()}catch(e){console.warn('Logo could not be loaded for card:',e)}
- ctx.fillStyle='#b28a37';ctx.font='bold 32px Arial';ctx.fillText('OFFICIAL REGISTRATION CARD',w/2,375);
- ctx.fillStyle='#174b35';ctx.font='bold 56px Arial';ctx.fillText(data.full_name||'অংশগ্রহণকারী',w/2,490);
- ctx.fillStyle='#62766a';ctx.font='30px Arial';ctx.fillText('BIJOYBRITTO • NATIONAL ONLINE MATH OLYMPIAD',w/2,545);
- const rows=[['শ্রেণি / CLASS',String(data.class_level||'—')],['বিভাগ / GROUP',String(data.group_code||'—')],['জেলা / DISTRICT',String(data.district||'—')],['প্রতিষ্ঠান / INSTITUTION',String(data.institution||'—')],['মোবাইল / PHONE',String(data.phone||'—')],['ইমেইল / EMAIL',String(data.email||'—')]];
- let y=660;rows.forEach(([a,b])=>{ctx.fillStyle='#fff';ctx.strokeStyle='#d9e6dc';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(70,y-48,w-140,105,18);ctx.fill();ctx.stroke();ctx.textAlign='left';ctx.fillStyle='#718477';ctx.font='24px Arial';ctx.fillText(a,100,y-8);ctx.fillStyle='#174b35';ctx.font='bold 31px Arial';ctx.fillText(b.length>35?b.slice(0,32)+'…':b,100,y+32);y+=122});
- ctx.fillStyle='#0b4a32';ctx.fillRect(0,1270,w,130);ctx.textAlign='center';ctx.fillStyle='#ffe3a5';ctx.font='bold 29px Arial';ctx.fillText('১ দিনের মধ্যে confirmation email না পেলে',w/2,1315);ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.fillText('Call- 09638183029/ whatsapp- 01907-599921',w/2,1360);
+ const w=canvas.width=1200,h=canvas.height=1700;
+ const rr=(x,y,ww,hh,r,fill,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,ww,hh,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}};
+ const txt=(t,x,y,size,color,weight='600',align='left')=>{ctx.font=`${weight} ${size}px "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(String(t??'—'),x,y)};
+ // Premium ivory/emerald base with a subtle infographic grid.
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#fbfdf9');bg.addColorStop(.55,'#eef5ee');bg.addColorStop(1,'#e4efe7');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.globalAlpha=.10;ctx.strokeStyle='#6b9879';ctx.lineWidth=2;
+ for(let x=35;x<w;x+=52){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=35;y<h;y+=52){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ ctx.restore();
+ // Header panel and decorative corner geometry.
+ const head=ctx.createLinearGradient(0,0,w,410);head.addColorStop(0,'#062d20');head.addColorStop(.58,'#0d5738');head.addColorStop(1,'#16734b');ctx.fillStyle=head;ctx.fillRect(0,0,w,455);
+ ctx.fillStyle='#d7bd79';ctx.beginPath();ctx.moveTo(0,430);ctx.lineTo(w,390);ctx.lineTo(w,455);ctx.lineTo(0,455);ctx.closePath();ctx.fill();
+ ctx.save();ctx.globalAlpha=.12;ctx.strokeStyle='#fff';ctx.lineWidth=3;for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(1080,70,55+i*34,0,Math.PI*2);ctx.stroke()}ctx.restore();
+ // Official JMC-managed event logo (falls back to the provided official Cloudinary logo).
+ const logoUrl=(settings&&settings.logo_url)||'https://res.cloudinary.com/h4gwzyzo/image/upload/v1796487183/bijoybritto/branding/a2qegjibalhrwkcavf3w.png';
+ const logo=new Image();logo.crossOrigin='anonymous';logo.src=logoUrl;
+ try{await logo.decode();ctx.save();ctx.shadowColor='#00190f66';ctx.shadowBlur=24;ctx.beginPath();ctx.arc(w/2,150,104,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.restore();ctx.save();ctx.beginPath();ctx.arc(w/2,150,91,0,Math.PI*2);ctx.clip();const ratio=Math.min(174/logo.width,174/logo.height),lw=logo.width*ratio,lh=logo.height*ratio;ctx.drawImage(logo,(w-lw)/2,150-lh/2,lw,lh);ctx.restore();ctx.strokeStyle='#e8d59e';ctx.lineWidth=5;ctx.beginPath();ctx.arc(w/2,150,104,0,Math.PI*2);ctx.stroke()}catch(e){console.warn('Official card logo unavailable:',e);rr(510,65,180,180,90,'#fff');txt('BB',600,175,64,'#0b5738','900','center')}
+ txt('BIJOYBRITTO 2026',w/2,315,66,'#fff','900','center');
+ txt('JOSEPHITE MATH CLUB  •  NATIONAL ONLINE MATH OLYMPIAD',w/2,365,23,'#dceee2','700','center');
+ rr(315,397,570,66,33,'#f4e6bd');txt('OFFICIAL PARTICIPANT REGISTRATION',600,440,25,'#174b35','900','center');
+ // Main identity section.
+ txt('WELCOME TO THE JOURNEY',90,535,23,'#9a762d','900');
+ txt(data.full_name||'অংশগ্রহণকারী',90,620,55,'#103f2c','900');
+ txt('তোমার আবেদন সফলভাবে গ্রহণ করা হয়েছে',90,675,27,'#557263','700');
+ // Status pill: registration is received; JMC approval is a separate manual step.
+ rr(90,720,1020,100,22,'#e0f2e5','#b8d9c1');
+ ctx.fillStyle='#198451';ctx.beginPath();ctx.arc(145,770,19,0,Math.PI*2);ctx.fill();txt('✓',145,780,26,'#fff','900','center');
+ txt('APPLICATION RECEIVED',190,760,24,'#17623d','900');txt('JMC যাচাই ও অনুমোদনের অপেক্ষায়',190,797,25,'#174b35','700');
+ // Infographic data tiles.
+ const tiles=[['শ্রেণি / CLASS',String(data.class_level||'—'),'01'],['বিভাগ / GROUP',String(data.group_code||'—'),'02'],['জেলা / DISTRICT',String(data.district||'—'),'03'],['মোবাইল / PHONE',String(data.phone||'—'),'04'],['প্রতিষ্ঠান / INSTITUTION',String(data.institution||'—'),'05'],['ইমেইল / EMAIL',String(data.email||'—'),'06']];
+ const xs=[90,625],ys=[875,1050,1225];
+ tiles.forEach((it,i)=>{const x=xs[i%2],y=ys[Math.floor(i/2)];rr(x,y,485,145,20,'#fff','#d7e5d9');rr(x+20,y+22,56,56,16,'#e8f3e9');txt(it[2],x+48,y+59,19,'#26714b','900','center');txt(it[0],x+94,y+53,19,'#718579','800');let val=it[1];ctx.font='700 29px "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif';while(ctx.measureText(val).width>350&&val.length>12)val=val.slice(0,-2)+'…';txt(val,x+28,y+108,29,'#174b35','800')});
+ // Date and unique short application reference.
+ const d=new Date();const dateText=d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'});
+ rr(90,1410,1020,86,18,'#0d4931');txt('APPLICATION REF',125,1445,17,'#c7dfcf','800');txt(data.application_id||'BB26-'+String(data.phone||'').slice(-4),125,1475,23,'#fff','900');txt('জমাদানের তারিখ: '+dateText,1080,1465,22,'#fff','700','right');
+ // High-visibility contact strip, exactly as requested.
+ const foot=ctx.createLinearGradient(0,1515,w,1700);foot.addColorStop(0,'#8c2229');foot.addColorStop(1,'#b93d3e');ctx.fillStyle=foot;ctx.fillRect(0,1515,w,185);
+ txt('১ দিনের মধ্যে JMC-এর confirmation / approval email না পেলে',w/2,1580,31,'#fff2d8','900','center');
+ txt('এই নম্বরে Callকরুন',w/2,1625,27,'#fff','700','center');
+ txt('09638183029 (Call) / 01907-599921 (Whatsapp)',w/2,1680,48,'#fff','900','center');
 }
 async function showRegistrationSuccess(data,emailPending){
  await drawRegistrationCard(data);
- $('registrationSuccessMessage').textContent=emailPending?'তোমার account তৈরি হয়েছে। ইমেইলে পাঠানো confirmation link-এ ক্লিক করার পর লগইন করতে পারবে।':'তোমার নিবন্ধন সম্পন্ন হয়েছে এবং তুমি স্বয়ংক্রিয়ভাবে লগইন হয়েছ।';
- const text=`আসসালামু আলাইকুম Bhaiya, BIJOYBRITTO 2026-এ নিবন্ধনের পর ১ দিনের মধ্যে confirmation email পাইনি। নাম: ${data.full_name}, ইমেইল: ${data.email}, মোবাইল: ${data.phone}. অনুগ্রহ করে সহায়তা করবেন।`;
+ $('registrationSuccessMessage').textContent='তোমার আবেদন সফলভাবে জমা হয়েছে। এখন JMC কর্তৃপক্ষ তোমার তথ্য যাচাই করবে। অনুমোদিত হলে JMC থেকে ইমেইলে জানানো হবে।';
+ const text=`আসসালামু আলাইকুম Bhaiya, BIJOYBRITTO 2026-এ আবেদন করার পর ১ দিনের মধ্যে JMC-এর confirmation/approval email পাইনি। নাম: ${data.full_name}, ইমেইল: ${data.email}, মোবাইল: ${data.phone}. অনুগ্রহ করে সহায়তা করবেন।`;
  $('registrationWhatsappLink').href='https://wa.me/8801898857569?text='+encodeURIComponent(text);
  $('registrationSuccessModal').classList.add('open');
 }
@@ -357,14 +385,23 @@ $('registerForm').onsubmit=async e=>{e.preventDefault();let cl=Number($('classLe
   if(error)throw error;
   if(!data?.user)throw new Error('Supabase account তৈরি করেনি। আবার চেষ্টা করো।');
   localStorage.setItem('bb_registered_v1','1');
-  const cardData={full_name:payload.full_name,email:$('email').value.trim(),phone:payload.phone,institution:payload.institution,class_level:cl,group_code:groupFor(cl),district};
+  const cardData={full_name:payload.full_name,email:$('email').value.trim(),phone:payload.phone,institution:payload.institution,class_level:cl,group_code:groupFor(cl),district,application_id:'BB26-'+String(data.user.id||'').replace(/-/g,'').slice(0,8).toUpperCase()};
   $('registerForm').reset();$('photoPreview').classList.add('hidden');$('district').value='';$('districtSelectedLabel').textContent='জেলা বাছাই করা হয়নি';document.querySelectorAll('input[name="districtChoice"]').forEach(o=>o.checked=false);
   closeAuth();
+  let signedInUser=data.user;
   if(!data.session){
-   await showRegistrationSuccess(cardData,true);
-   return;
+   // JMC approval is manual and independent of Supabase Auth. Try to establish
+   // the session immediately; Supabase Confirm email must be disabled for this.
+   const {data:loginData,error:loginError}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+   if(loginError||!loginData?.session){
+    console.error('Automatic sign-in unavailable. Disable Supabase Auth Confirm email for manual JMC approval.',loginError);
+    closeAuth();await showRegistrationSuccess(cardData,false);
+    toast('আবেদন জমা হয়েছে। স্বয়ংক্রিয় লগইনের জন্য Supabase Auth-এর Confirm email বন্ধ করতে হবে।');
+    return;
+   }
+   signedInUser=loginData.user||data.user;
   }
-  await showDashboard(data.user);
+  await showDashboard(signedInUser);
   await showRegistrationSuccess(cardData,false);
  }catch(err){
   console.error('Registration failed:',err);
