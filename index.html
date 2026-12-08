@@ -68,6 +68,29 @@ MIT License, Copyright (c) Subaashbala (Subaash) */
 #examStartModal p{color:var(--muted);line-height:1.7}
 #examStartModal .exam-start-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 
+
+/* BIJOYBRITTO registration refinements */
+.district-picker-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #c9d9cd;border-radius:14px;background:linear-gradient(135deg,#f7fbf7,#eaf3ec);color:#174b35;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 5px 18px #174b3510}
+.district-picker-trigger span{font-size:12px;color:#718579;font-weight:600}
+.district-picker-backdrop{display:none;position:fixed;inset:0;z-index:120;background:#061b12b8;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center}
+.district-picker-backdrop.open{display:flex}
+.district-picker-panel{width:min(430px,100%);max-height:min(78vh,720px);display:flex;flex-direction:column;background:#fff;border:1px solid #dbe8de;border-radius:22px;box-shadow:0 25px 90px #00190f55;overflow:hidden}
+.district-picker-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:linear-gradient(120deg,#0a5135,#176b49);color:#fff}
+.district-picker-head b{display:block;font-size:17px}.district-picker-head small{display:block;color:#d2e8d9;margin-top:4px}.district-picker-head button{border:0;background:#ffffff20;color:white;border-radius:50%;width:34px;height:34px;font-size:24px;cursor:pointer}
+.district-checks{display:flex!important;flex-direction:column;gap:6px;max-height:none!important;overflow:auto;padding:12px!important;border:0!important;border-radius:0!important;background:#f7faf7!important}
+.district-checks label{display:flex;align-items:center;gap:12px;padding:11px 13px!important;border:1px solid #e4ece5;border-radius:11px!important;background:white!important;font-size:15px!important;cursor:pointer;transition:.15s}
+.district-checks label:has(input:checked){border-color:#23794e;background:#eaf6ed!important;color:#145b37;font-weight:800}
+.district-checks input{width:18px!important;height:18px;accent-color:#176b49}
+.registration-success-modal{display:none;position:fixed;inset:0;z-index:150;background:#041b12c9;backdrop-filter:blur(7px);padding:16px;align-items:center;justify-content:center;overflow:auto}
+.registration-success-modal.open{display:flex}
+.registration-success-panel{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 28px 100px #00190f66;text-align:center}
+.registration-success-close{position:absolute;right:15px;top:12px;border:0;background:#eef4ef;border-radius:50%;width:34px;height:34px;font-size:23px;cursor:pointer;color:#174b35}
+.success-check{width:54px;height:54px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:#e4f5e9;color:#147342;font-size:32px;font-weight:900}
+.registration-success-panel h2{margin:0 0 7px;color:#145638}.registration-success-panel>p{margin:0 0 15px;color:#607468;line-height:1.6}
+.registration-card-preview{width:min(280px,100%);margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 8px 28px #082f2024;border:1px solid #dce8df}.registration-card-preview canvas{display:block;width:100%;height:auto}
+.registration-whatsapp{display:block;margin-top:14px;padding:13px 14px;border-radius:12px;background:#e8f8ed;color:#12653b;font-weight:900;text-decoration:none;line-height:1.5}
+@media(max-width:580px){.district-picker-backdrop{padding:12px}.district-picker-panel{max-height:82vh}.registration-success-panel{padding:20px 16px}}
+
 </style></head>
 <body><div class="topline"></div>
 <header><div class="wrap nav">
@@ -118,12 +141,24 @@ MIT License, Copyright (c) Subaashbala (Subaash) */
 <div class="field full"><label for="password">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</label><input id="password" type="password" required minlength="8" autocomplete="new-password"></div>
 <div class="field"><label for="institution">শিক্ষাপ্রতিষ্ঠান</label><input id="institution" required maxlength="160"></div>
 <div class="field"><label for="classLevel">শ্রেণি</label><select id="classLevel" required><option value="">শ্রেণি নির্বাচন</option><option value="3">৩য়</option><option value="4">৪র্থ</option><option value="5">৫ম</option><option value="6">৬ষ্ঠ</option><option value="7">৭ম</option><option value="8">৮ম</option><option value="9">৯ম</option><option value="10">১০ম</option><option value="11">১১শ</option><option value="12">১২শ</option></select></div>
-<div class="field full"><label>জেলা নির্বাচন (একটি মাত্র)</label><div id="districtChecks" class="district-checks" role="group" aria-label="৬৪ জেলার তালিকা"></div><input id="district" type="hidden" required></div>
+<div class="field full"><label>জেলা নির্বাচন (একটি মাত্র)</label><button type="button" id="districtPickerBtn" class="district-picker-trigger">📍 জেলা নির্বাচন করুন <span id="districtSelectedLabel">জেলা বাছাই করা হয়নি</span></button><div id="districtPickerBackdrop" class="district-picker-backdrop" aria-hidden="true"><div class="district-picker-panel" role="dialog" aria-modal="true" aria-label="জেলা নির্বাচন"><div class="district-picker-head"><div><b>তোমার জেলা নির্বাচন করো</b><small>৬৪টি জেলার মধ্যে একটি নির্বাচন করো</small></div><button type="button" id="districtPickerClose" aria-label="বন্ধ">×</button></div><div id="districtChecks" class="district-checks" role="group" aria-label="৬৪ জেলার তালিকা"></div></div></div><input id="district" type="hidden" required></div>
 <div class="field"><label for="upazila">উপজেলা</label><input id="upazila" required maxlength="100" placeholder="তোমার উপজেলা"></div>
 <div class="field full"><label for="participantPhoto">নিজের সাম্প্রতিক ছবি (অবশ্যই দিতে হবে, সর্বোচ্চ ৩ MB)</label><input id="participantPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><small id="photoHelp" class="small">JPG, PNG বা WebP • সর্বোচ্চ ৩ MB</small><img id="photoPreview" class="photo-preview hidden" alt="ছবির প্রিভিউ"></div>
 </div><button class="btn primary" id="authSubmit" style="width:100%">নিবন্ধন সম্পন্ন করো</button></form>
 <form id="loginForm" class="hidden"><div class="field"><label for="loginEmail">ইমেইল</label><input id="loginEmail" type="email" required></div><div class="field"><label for="loginPassword">পাসওয়ার্ড</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button type="submit" class="btn primary" id="loginSubmit" style="width:100%">লগইন</button><button type="button" id="forgotBtn" class="btn outline" style="width:100%;margin-top:10px">পাসওয়ার্ড ভুলে গেছ?</button></form>
 <div class="switchline"><span id="switchText">আগে নিবন্ধন করেছ?</span><button id="switchAuth" type="button">লগইন করো</button></div></div></div>
+
+<div id="registrationSuccessModal" class="registration-success-modal" role="dialog" aria-modal="true" aria-labelledby="registrationSuccessTitle">
+ <div class="registration-success-panel">
+  <button type="button" id="registrationSuccessClose" class="registration-success-close" aria-label="বন্ধ">×</button>
+  <div class="success-check">✓</div><h2 id="registrationSuccessTitle">নিবন্ধন সফল হয়েছে!</h2>
+  <p id="registrationSuccessMessage">তোমার তথ্য সফলভাবে জমা হয়েছে।</p>
+  <div class="registration-card-preview"><canvas id="registrationCardCanvas" width="1000" height="1400" aria-label="BIJOYBRITTO registration card"></canvas></div>
+  <button type="button" id="downloadRegistrationCard" class="btn primary" style="width:100%;margin-top:14px">⬇ Registration Card ডাউনলোড</button>
+  <a id="registrationWhatsappLink" class="registration-whatsapp" target="_blank" rel="noopener">WhatsApp-এ Kazim Nahian-কে মেসেজ দিন ↗</a>
+  <button type="button" id="registrationGoDashboard" class="btn outline" style="width:100%;margin-top:10px">ড্যাশবোর্ডে যান</button>
+ </div>
+</div>
 
 <div id="bijoyIntro" class="bijoy-intro hidden" aria-modal="true" role="dialog" aria-label="বিজয় দিবসের শুভেচ্ছা">
  <div class="intro-sky"></div><div class="intro-robot-wrap" id="introRobotWrap"><div class="intro-model-viewport"><div class="intro-eva"><div class="intro-eva-head"><div class="intro-eva-eyechamber"><i class="intro-eva-eye"></i><i class="intro-eva-eye"></i></div></div><div class="intro-eva-body"><i class="intro-eva-hand"></i><i class="intro-eva-hand"></i><span class="intro-eva-chest"></span><span class="intro-eva-projector"></span></div></div></div></div>
@@ -275,22 +310,67 @@ async function syncSession(){const {data:{session}}=await db.auth.getSession();i
 $('loginTop').onclick=()=>openAuth(true);$('registerTop').onclick=()=>openAuth(false);$('heroRegister').onclick=()=>openAuth(false);$('closeModal').onclick=closeAuth;$('switchAuth').onclick=()=>{isLogin=!isLogin;renderAuth()};$('dashTop').onclick=()=>{if(currentUser){$('publicMain').classList.add('hidden');$('dashboard').classList.add('active');$('dashboard').scrollIntoView({behavior:'smooth'});}};function showHomeFromDashboard(){ $('dashboard').classList.remove('active'); $('publicMain').classList.remove('hidden'); updatePublicAuthButtons(); $('navlinks').classList.remove('open'); history.replaceState(null,'',location.pathname+location.search); window.scrollTo({top:0,behavior:'smooth'}); }$('dashHomeBtn').onclick=showHomeFromDashboard;document.querySelectorAll('#navlinks a[href="#home"]').forEach(a=>a.addEventListener('click',e=>{if(currentUser){e.preventDefault();showHomeFromDashboard()}}));$('menuBtn').onclick=()=>$('navlinks').classList.toggle('open');document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>$('navlinks').classList.remove('open'));
 const BD_DISTRICTS=['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','নরসিংদী','মানিকগঞ্জ','মুন্সীগঞ্জ','টাঙ্গাইল','কিশোরগঞ্জ','ফরিদপুর','গোপালগঞ্জ','মাদারীপুর','রাজবাড়ী','শরীয়তপুর','চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ব্রাহ্মণবাড়িয়া','চাঁদপুর','নোয়াখালী','ফেনী','লক্ষ্মীপুর','রাঙ্গামাটি','খাগড়াছড়ি','বান্দরবান','রাজশাহী','বগুড়া','পাবনা','সিরাজগঞ্জ','নওগাঁ','নাটোর','চাঁপাইনবাবগঞ্জ','জয়পুরহাট','খুলনা','যশোর','সাতক্ষীরা','বাগেরহাট','ঝিনাইদহ','মাগুরা','নড়াইল','কুষ্টিয়া','চুয়াডাঙ্গা','মেহেরপুর','বরিশাল','পটুয়াখালী','ভোলা','পিরোজপুর','বরগুনা','ঝালকাঠি','সিলেট','মৌলভীবাজার','হবিগঞ্জ','সুনামগঞ্জ','রংপুর','দিনাজপুর','গাইবান্ধা','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','পঞ্চগড়','ঠাকুরগাঁও','ময়মনসিংহ','জামালপুর','নেত্রকোণা','শেরপুর'];
 $('districtChecks').innerHTML=BD_DISTRICTS.map((d,i)=>`<label><input type="checkbox" name="districtChoice" value="${escapeHTML(d)}">${escapeHTML(d)}</label>`).join('');
-document.querySelectorAll('input[name="districtChoice"]').forEach(c=>c.addEventListener('change',()=>{if(c.checked)document.querySelectorAll('input[name="districtChoice"]').forEach(o=>{if(o!==c)o.checked=false});$('district').value=c.checked?c.value:''}));
+const districtPicker=()=>{$('districtPickerBackdrop').classList.add('open');$('districtPickerBackdrop').setAttribute('aria-hidden','false')};
+const closeDistrictPicker=()=>{$('districtPickerBackdrop').classList.remove('open');$('districtPickerBackdrop').setAttribute('aria-hidden','true')};
+$('districtPickerBtn').addEventListener('click',districtPicker);$('districtPickerClose').addEventListener('click',closeDistrictPicker);$('districtPickerBackdrop').addEventListener('click',e=>{if(e.target===$('districtPickerBackdrop'))closeDistrictPicker()});
+document.querySelectorAll('input[name="districtChoice"]').forEach(c=>c.addEventListener('change',()=>{if(c.checked)document.querySelectorAll('input[name="districtChoice"]').forEach(o=>{if(o!==c)o.checked=false});$('district').value=c.checked?c.value:'';$('districtSelectedLabel').textContent=c.checked?c.value:'জেলা বাছাই করা হয়নি';if(c.checked)closeDistrictPicker()}));
 $('participantPhoto').addEventListener('change',()=>{const f=$('participantPhoto').files[0];if(!f){$('photoPreview').classList.add('hidden');return}if(f.size>3*1024*1024){$('participantPhoto').value='';$('photoPreview').classList.add('hidden');msg('ছবির সাইজ ৩ MB-এর বেশি। ছোট ছবি নির্বাচন করো।');return}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){ $('participantPhoto').value='';msg('শুধু JPG, PNG অথবা WebP ছবি গ্রহণযোগ্য।');return} $('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden')});
+async function drawRegistrationCard(data){
+ const canvas=$('registrationCardCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
+ const w=canvas.width,h=canvas.height;
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#f8fcf8');bg.addColorStop(1,'#e7f1e9');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#0b4a32';ctx.fillRect(0,0,w,300);ctx.fillStyle='#d9c58e';ctx.fillRect(0,292,w,8);
+ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 48px Arial';ctx.fillText('BIJOYBRITTO 2026',w/2,210);
+ ctx.font='28px Arial';ctx.fillStyle='#d9e9dd';ctx.fillText('JOSEPHITE MATH CLUB',w/2,258);
+ const logo=new Image();logo.src='assets/bijoybritto-logo.jpeg';try{await logo.decode();ctx.save();ctx.beginPath();ctx.arc(w/2,135,78,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.clip();ctx.drawImage(logo,w/2-70,65,140,140);ctx.restore()}catch(e){console.warn('Logo could not be loaded for card:',e)}
+ ctx.fillStyle='#b28a37';ctx.font='bold 32px Arial';ctx.fillText('OFFICIAL REGISTRATION CARD',w/2,375);
+ ctx.fillStyle='#174b35';ctx.font='bold 56px Arial';ctx.fillText(data.full_name||'অংশগ্রহণকারী',w/2,490);
+ ctx.fillStyle='#62766a';ctx.font='30px Arial';ctx.fillText('BIJOYBRITTO • NATIONAL ONLINE MATH OLYMPIAD',w/2,545);
+ const rows=[['শ্রেণি / CLASS',String(data.class_level||'—')],['বিভাগ / GROUP',String(data.group_code||'—')],['জেলা / DISTRICT',String(data.district||'—')],['প্রতিষ্ঠান / INSTITUTION',String(data.institution||'—')],['মোবাইল / PHONE',String(data.phone||'—')],['ইমেইল / EMAIL',String(data.email||'—')]];
+ let y=660;rows.forEach(([a,b])=>{ctx.fillStyle='#fff';ctx.strokeStyle='#d9e6dc';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(70,y-48,w-140,105,18);ctx.fill();ctx.stroke();ctx.textAlign='left';ctx.fillStyle='#718477';ctx.font='24px Arial';ctx.fillText(a,100,y-8);ctx.fillStyle='#174b35';ctx.font='bold 31px Arial';ctx.fillText(b.length>35?b.slice(0,32)+'…':b,100,y+32);y+=122});
+ ctx.fillStyle='#0b4a32';ctx.fillRect(0,1270,w,130);ctx.textAlign='center';ctx.fillStyle='#ffe3a5';ctx.font='bold 29px Arial';ctx.fillText('১ দিনের মধ্যে confirmation email না পেলে',w/2,1315);ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.fillText('Call- 09638183029/ whatsapp- 01907-599921',w/2,1360);
+}
+async function showRegistrationSuccess(data,emailPending){
+ await drawRegistrationCard(data);
+ $('registrationSuccessMessage').textContent=emailPending?'তোমার account তৈরি হয়েছে। ইমেইলে পাঠানো confirmation link-এ ক্লিক করার পর লগইন করতে পারবে।':'তোমার নিবন্ধন সম্পন্ন হয়েছে এবং তুমি স্বয়ংক্রিয়ভাবে লগইন হয়েছ।';
+ const text=`আসসালামু আলাইকুম Bhaiya, BIJOYBRITTO 2026-এ নিবন্ধনের পর ১ দিনের মধ্যে confirmation email পাইনি। নাম: ${data.full_name}, ইমেইল: ${data.email}, মোবাইল: ${data.phone}. অনুগ্রহ করে সহায়তা করবেন।`;
+ $('registrationWhatsappLink').href='https://wa.me/8801898857569?text='+encodeURIComponent(text);
+ $('registrationSuccessModal').classList.add('open');
+}
+$('downloadRegistrationCard').addEventListener('click',()=>{const canvas=$('registrationCardCanvas');canvas.toBlob(blob=>{if(!blob){toast('কার্ড তৈরি করা যায়নি। আবার চেষ্টা করো।');return}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='BIJOYBRITTO-2026-Registration-Card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/png')});
+$('registrationSuccessClose').addEventListener('click',()=>$('registrationSuccessModal').classList.remove('open'));
+$('registrationGoDashboard').addEventListener('click',()=>{$('registrationSuccessModal').classList.remove('open');if(currentUser){$('publicMain').classList.add('hidden');$('dashboard').classList.add('active');$('dashboard').scrollIntoView({behavior:'smooth'})}else{openAuth(true)}});
 $('registerForm').onsubmit=async e=>{e.preventDefault();let cl=Number($('classLevel').value),photo=$('participantPhoto').files[0],district=$('district').value;if(!groupFor(cl)){msg('৩য় থেকে ১২শ শ্রেণির মধ্যে সঠিক শ্রেণি নির্বাচন করো।');return}if(!district){msg('৬৪টি জেলার তালিকা থেকে একটি জেলা নির্বাচন করো।');return}if(!photo){msg('নিজের ছবি দেওয়া বাধ্যতামূলক।');return}if(photo.size>3*1024*1024){msg('ছবির সাইজ সর্বোচ্চ ৩ MB হতে পারবে।');return}let b=$('authSubmit');b.disabled=true;b.textContent='নিবন্ধন হচ্ছে…';
  const payload={full_name:$('fullName').value.trim(),phone:$('phone').value.trim(),institution:$('institution').value.trim(),class_level:cl,district,upazila:$('upazila').value.trim()};
  try{
   // Upload first, so registration cannot be created without a successfully uploaded photo.
   const uploadedPhoto=await uploadToCloudinary(photo,'bijoybritto/profiles','image');
   const photoUrl=uploadedPhoto.secure_url;payload.photo_url=photoUrl;
-  const {data,error}=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{data:payload}});if(error)throw error;
-  if(!data.user)throw new Error('ACCOUNT_CREATE_FAILED');
+  // The auth.users trigger in the companion SQL patch creates/updates both
+  // profiles and registrations from this metadata. This also works when
+  // Supabase email confirmation is enabled (no client session yet).
+  const {data,error}=await db.auth.signUp({
+   email:$('email').value.trim(),
+   password:$('password').value,
+   options:{data:payload}
+  });
+  if(error)throw error;
+  if(!data?.user)throw new Error('Supabase account তৈরি করেনি। আবার চেষ্টা করো।');
   localStorage.setItem('bb_registered_v1','1');
-  if(!data.session){msg('নিবন্ধন সফলভাবে সম্পন্ন হয়েছে। ইমেইল যাচাই করে লগইন করো।','ok');return}
-  const {data:savedRegistration,error:saveErr}=await db.from('registrations').update({photo_url:photoUrl}).eq('user_id',data.user.id).select('user_id').maybeSingle();if(saveErr)throw saveErr;if(!savedRegistration)throw new Error('REGISTRATION_NOT_CONFIRMED');
-  const {error:profileErr}=await db.from('profiles').update({full_name:payload.full_name,avatar_url:photoUrl}).eq('id',data.user.id);if(profileErr)throw profileErr;
-  localStorage.setItem('bb_registered_v1','1');msg('নিবন্ধন সফলভাবে সম্পন্ন হয়েছে।','ok');await showDashboard(data.user);closeAuth();
- }catch(err){console.error('Registration failed:',err);msg('নিবন্ধন সম্পন্ন করা যায়নি। অনুগ্রহ করে তথ্য যাচাই করে আবার চেষ্টা করো অথবা সাপোর্টে যোগাযোগ করো।');}finally{b.disabled=false;b.textContent='নিবন্ধন সম্পন্ন করো'}
+  const cardData={full_name:payload.full_name,email:$('email').value.trim(),phone:payload.phone,institution:payload.institution,class_level:cl,group_code:groupFor(cl),district};
+  $('registerForm').reset();$('photoPreview').classList.add('hidden');$('district').value='';$('districtSelectedLabel').textContent='জেলা বাছাই করা হয়নি';document.querySelectorAll('input[name="districtChoice"]').forEach(o=>o.checked=false);
+  closeAuth();
+  if(!data.session){
+   await showRegistrationSuccess(cardData,true);
+   return;
+  }
+  await showDashboard(data.user);
+  await showRegistrationSuccess(cardData,false);
+ }catch(err){
+  console.error('Registration failed:',err);
+  const detail=err?.message||err?.error_description||String(err);
+  msg('নিবন্ধন সম্পন্ন করা যায়নি: '+detail);
+ }finally{b.disabled=false;b.textContent='নিবন্ধন সম্পন্ন করো'}
 };
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
